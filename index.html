@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LoadLight — Student Load & Budget Optimizer</title>
+<meta name="description" content="See your real weekly load, protect sleep, and choose optional courses that actually fit. Local-only, no account.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="brand">◐ LoadLight</div>
+  <p class="tag">Daily Life Enhancement · Know your real load before the semester knows it for you.</p>
+  <p class="privacy">100% local computation — no account, no upload, no paid APIs. Your data stays in this browser.</p>
+</header>
+<main>
+  <section class="card" aria-labelledby="h-summary">
+    <h2 id="h-summary">Your week at a glance</h2>
+    <div id="summary" class="summary" role="status" aria-live="polite"></div>
+    <canvas id="chart" width="860" height="300" aria-label="Bar chart of weekly hours per course"></canvas>
+    <div id="warnings"></div>
+  </section>
+
+  <section class="card">
+    <h2>Courses & commitments</h2>
+    <p class="hint">Difficulty 1–5, interest 1–5. Mark electives/clubs/competitions as <em>optional</em> — the optimizer only ever defers optional items, never required courses.</p>
+    <div class="tablewrap"><table id="courseTable">
+      <thead><tr><th>Name</th><th>Credits</th><th>Difficulty</th><th>Class h/wk</th><th>Deadlines/mo</th><th>Interest</th><th>Optional?</th><th>Est. total h/wk</th><th></th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <button id="addCourse">+ Add course</button>
+    <label>Weekly capacity (h) <input id="capacity" type="number" min="10" max="80" step="1"></label>
+    <label>Part-time work (h/wk) <input id="work" type="number" min="0" max="80"></label>
+    <label>Sleep (h/night) <input id="sleep" type="number" min="0" max="12" step="0.5"></label>
+    <label>Commute (h/wk) <input id="commute" type="number" min="0" max="40"></label>
+  </section>
+
+  <section class="card">
+    <h2>Optimizer — what actually fits?</h2>
+    <p class="hint">Exact 0/1 knapsack (dynamic programming over half-hour units) maximises credit × interest value of optional items within your remaining capacity. Not a greedy guess.</p>
+    <div id="optimizer" aria-live="polite"></div>
+  </section>
+
+  <section class="card">
+    <h2>Monthly budget</h2>
+    <label>Income / allowance <input id="income" type="number" min="0"></label>
+    <label>Savings goal <input id="goal" type="number" min="0"></label>
+    <div class="cols">
+      <div><h3>Fixed</h3><div id="fixedList"></div><button id="addFixed">+ Fixed cost</button></div>
+      <div><h3>Variable</h3><div id="variableList"></div><button id="addVariable">+ Variable cost</button></div>
+    </div>
+    <canvas id="budgetChart" width="860" height="220" aria-label="Budget breakdown chart"></canvas>
+    <div id="budgetSummary" aria-live="polite"></div>
+  </section>
+
+  <section class="card">
+    <h2>Export & reset</h2>
+    <button id="exportJson">Download JSON</button>
+    <button id="exportCsv">Download courses CSV</button>
+    <button id="printBtn">Print / save PDF</button>
+    <label class="file">Import JSON <input id="importJson" type="file" accept="application/json"></label>
+    <button id="resetBtn">Reset to sample</button>
+    <p class="hint">Model honesty: study hours = credits × (0.6 + 0.35 × difficulty) + deadlines × 0.9 h/week. A transparent planning heuristic — calibrate difficulty to your own experience; it is not a validated academic predictor.</p>
+  </section>
+</main>
+<footer>Built for the AWS Amplify Your Ideas Hackathon (Daily Life Enhancement). AI-assisted development, disclosed in the Builder Center article. Deployed on AWS Amplify free tier — see README for status.</footer>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

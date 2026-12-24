@@ -1,0 +1,1 @@
+{"description":"Student load & budget optimizer — local-only, zero dependencies, deployed on AWS Amplify.","name":"loadlight","private":true,"scripts":{"start":"python3 -m http.server 8000","test":"node --test tests/core.test.js"},"type":"module","version":"1.0.0"}

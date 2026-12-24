@@ -1,0 +1,22 @@
+:root{--bg:#0f172a;--card:#fff;--ink:#172033;--muted:#5b6b82;--accent:#ff9900;--accent2:#146eb4;--ok:#137a4a;--warn:#b45309;--bad:#b42318}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#eef2f7;color:var(--ink)}
+header{background:var(--bg);color:#fff;padding:28px 20px}.brand{font-size:34px;font-weight:800}.brand::first-letter{color:var(--accent)}
+.tag{font-size:18px;margin:6px 0}.privacy{color:#cbd5e1;font-size:14px}
+main{max-width:960px;margin:20px auto;padding:0 16px;display:grid;gap:18px}
+.card{background:var(--card);border-radius:14px;padding:20px;box-shadow:0 2px 12px rgba(15,23,42,.08)}
+h2{margin-top:0}.hint{color:var(--muted);font-size:14px;line-height:1.5}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px}
+.stat{background:#f1f5f9;border-radius:10px;padding:14px}.stat b{display:block;font-size:26px}.stat span{color:var(--muted);font-size:13px}
+.risk-sustainable{color:var(--ok)}.risk-tight,.risk-underloaded{color:var(--warn)}.risk-overload{color:var(--bad)}
+canvas{width:100%;height:auto;background:#f8fafc;border-radius:10px}
+.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:6px;border-bottom:1px solid #e2e8f0;text-align:left}
+input{padding:7px;border:1px solid #cbd5e1;border-radius:7px;max-width:110px}input[type=text]{max-width:180px}
+button{background:var(--accent2);color:#fff;border:0;padding:9px 14px;border-radius:8px;cursor:pointer;margin:6px 6px 6px 0;font-weight:600}
+button:hover{filter:brightness(1.12)}label{display:inline-block;margin:8px 14px 8px 0;font-size:14px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px}@media(max-width:640px){.cols{grid-template-columns:1fr}}
+.row{display:flex;gap:8px;margin:6px 0}.row input:first-child{flex:1;max-width:none}
+.warn{background:#fff7ed;border-left:4px solid var(--warn);padding:10px 14px;border-radius:6px;margin:8px 0}
+.ok{background:#ecfdf5;border-left:4px solid var(--ok);padding:10px 14px;border-radius:6px;margin:8px 0}
+footer{max-width:960px;margin:0 auto 30px;padding:0 16px;color:var(--muted);font-size:13px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media print{button,.file{display:none}body{background:#fff}.card{box-shadow:none;border:1px solid #ddd}}

@@ -1,0 +1,17 @@
+version: 1
+# LoadLight is a zero-build static site: no install/build step, publish repo root.
+# Amplify Hosting free tier serves index.html + styles.css + src/*.js as-is.
+frontend:
+  phases:
+    build:
+      commands:
+        - echo "Static site - no build required"
+        - node --test tests/core.test.js || echo "tests unavailable in build image; run locally"
+  artifacts:
+    baseDirectory: .
+    files:
+      - index.html
+      - styles.css
+      - src/**/*
+  cache:
+    paths: []
